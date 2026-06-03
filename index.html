@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#050505">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>B787 CDU Practice v2.15.6</title>
+<title>B787 CDU Practice v2.16.0</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js" crossorigin="anonymous"></script>
 <style>*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}body{background:#050505;overflow-x:hidden}</style>
@@ -18954,6 +18954,65 @@ const WPT_COORDS = {
   "ZOROH":{lat:33.91139,lon:133.79667},
   "ZUNDA":{lat:38.17222,lon:140.45222},
   "ZUWAI":{lat:36.63056,lon:136.94972},
+  // ═══ North Pacific oceanic waypoints ═══
+  "N40E160":{lat:40.0,lon:160.0},
+  "N42E170":{lat:42.0,lon:170.0},
+  "N44E180":{lat:44.0,lon:180.0},
+  "N46W170":{lat:46.0,lon:-170.0},
+  "N46W160":{lat:46.0,lon:-160.0},
+  "N46W150":{lat:46.0,lon:-150.0},
+  "N47W140":{lat:47.0,lon:-140.0},
+  // ═══ CYVR (Vancouver) route waypoints ═══
+  "EMRON":{lat:37.965,lon:150.0},
+  "ROUKE":{lat:48.0,lon:-131.5333},
+  "GOVAD":{lat:49.0467,lon:-125.705},
+  "FOCHE":{lat:49.0633,lon:-124.7967},
+  "BISPA":{lat:49.1783,lon:-124.4083},
+  "RAGIT":{lat:49.2167,lon:-124.275},
+  "DESMA":{lat:49.2683,lon:-124.0917},
+  "MIXUS":{lat:49.2933,lon:-124.0033},
+  "XOLMA":{lat:49.2683,lon:-123.76},
+  "EMKAM":{lat:49.2367,lon:-123.485},
+  // ═══ CYVR SHARK5 STAR waypoints ═══
+  "TIGAA":{lat:49.1833,lon:-123.8833},
+  "LEKBO":{lat:49.1917,lon:-123.7167},
+  "VOLIM":{lat:49.2000,lon:-123.5500},
+  "BUBUL":{lat:49.1500,lon:-123.3333},
+  // ═══ CYVR SHARK5 (26L/R) STAR waypoints ═══
+  "CASDY":{lat:49.0750,lon:-124.4167},
+  "AINAF":{lat:49.1000,lon:-124.0500},
+  "URNIX":{lat:49.1833,lon:-123.5833},
+  "IMOXU":{lat:49.2167,lon:-123.3500},
+  "ATUKI":{lat:49.1250,lon:-123.6000},
+  "VIMKI":{lat:49.1417,lon:-123.4167},
+  "PEMSU":{lat:49.2333,lon:-123.2333},
+  "ORKUI":{lat:49.2500,lon:-123.2000},
+  // ═══ CYVR ILS Z 08L approach waypoints ═══
+  "SESPI":{lat:49.2917,lon:-122.8333},
+  "OMRAD":{lat:49.2067,lon:-123.0333},
+  // ═══ CYVR ILS 08R approach waypoints ═══
+  "TAVPI":{lat:49.1833,lon:-123.1333},
+  "OBVIT":{lat:49.1917,lon:-123.0667},
+  // ═══ CYVR ILS 13 approach waypoints ═══
+  "NABOK":{lat:49.3167,lon:-123.5333},
+  "IGVAS":{lat:49.2583,lon:-123.3667},
+  "DATSI":{lat:49.2167,lon:-123.2500},
+  "PETKO":{lat:49.2000,lon:-123.2000},
+  "KEPVI":{lat:49.1167,lon:-123.0167},
+  // ═══ CYVR ILS Z 26L approach waypoints ═══
+  "JORJA":{lat:49.1833,lon:-123.5500},
+  "KIPUR":{lat:49.2250,lon:-122.8500},
+  "DUTOM":{lat:49.2083,lon:-123.1000},
+  // ═══ CYVR ILS Z 26R approach waypoints ═══
+  "DUTNO":{lat:49.1667,lon:-123.5667},
+  "GOREG":{lat:49.2417,lon:-122.8167},
+  "TOTIM":{lat:49.2167,lon:-123.0833},
+  "UDNAR":{lat:49.2333,lon:-122.9500},
+  // ═══ CYVR STAR transition waypoints ═══
+  "PEKAA":{lat:48.3333,lon:-125.5000},
+  // ═══ KSEA (Seattle) route waypoints ═══
+  "MARNR":{lat:48.3167,lon:-122.6833},
+  "YVR":{lat:49.1939,lon:-123.1844},
 };
 // Great-Circle distance (NM) — Haversine
 function gcDist(la1,lo1,la2,lo2){
@@ -19594,10 +19653,106 @@ const FLIGHT_DB = {
     windData:{},
     missedApproach:[],
   },
+  // ═══ KAL075 ICN→YVR (OFP 02JUN26, Plan 9313) ═══
+  KAL075: {
+    origin:"RKSI", dest:"CYVR", runway:"33L", fltNo:"KAL075",
+    sid:"", star:"", approach:"", appTrans:"",
+    sidTrans:"",starTrans:"",
+    route:[
+      {via:"DIRECT",to:"EGOBA"},
+      {via:"Y697",to:"KAE"},
+      {via:"Y437",to:"TENAS"},
+      {via:"L512",to:"GTC"},
+      {via:"Y512",to:"ADNAP"},
+      {via:"OTR7",to:"EMRON"},
+      {via:"DIRECT",to:"N40E160"},
+      {via:"DIRECT",to:"N42E170"},
+      {via:"DIRECT",to:"N44E180"},
+      {via:"DIRECT",to:"N46W170"},
+      {via:"DIRECT",to:"N46W160"},
+      {via:"DIRECT",to:"N46W150"},
+      {via:"DIRECT",to:"N47W140"},
+      {via:"DIRECT",to:"ROUKE"},
+      {via:"DIRECT",to:"GOVAD"}
+    ],
+    presetRteLegs:[
+      {via:"DIRECT",to:"EGOBA"},
+      {via:"Y697",to:"KARBU"},{via:"Y697",to:"TORUS"},{via:"Y697",to:"BIKSI"},{via:"Y697",to:"KAE"},
+      {via:"Y437",to:"LESBU"},{via:"Y437",to:"UGOVI"},{via:"Y437",to:"BUSKO"},{via:"Y437",to:"TENAS"},
+      {via:"L512",to:"SABET"},{via:"L512",to:"ANDOL"},{via:"L512",to:"KAMSA"},
+      {via:"L512",to:"IGOBI"},{via:"L512",to:"TATAM"},{via:"L512",to:"GTC"},
+      {via:"Y512",to:"ELDAK"},{via:"Y512",to:"SDE"},{via:"Y512",to:"BEKEN"},
+      {via:"Y512",to:"SOVMO"},{via:"Y512",to:"OATIS"},{via:"Y512",to:"ADNAP"},
+      {via:"OTR7",to:"EMRON"},
+      {via:"DIRECT",to:"N40E160"},
+      {via:"DIRECT",to:"N42E170"},
+      {via:"DIRECT",to:"N44E180"},
+      {via:"DIRECT",to:"N46W170"},
+      {via:"DIRECT",to:"N46W160"},
+      {via:"DIRECT",to:"N46W150"},
+      {via:"DIRECT",to:"N47W140"},
+      {via:"DIRECT",to:"ROUKE"},
+      {via:"DIRECT",to:"GOVAD"},
+      {via:"DIRECT",to:"CYVR"}
+    ],
+    legs:[],
+    tripDist:4994, tripTime:"09:24", tripFuel:"111.9",
+    blockFuel:"131.1", reserveFuel:"12.8",
+    zfw:"370.6", fuel:"131.1", grWt:"501.7", reserves:"12.8", crzAlt:"FL370", costIndex:"30",
+    crzCg:"23", oat:"-49", wind:"P063/M49", qnh:"1013",
+    transAlt:"14000", spdTrans:"250/10000",
+    optAlt:"FL370", maxAlt:"FL410", recmdAlt:"FL370",
+    econSpd:".840", econSpdClb:"300/.840", econSpdDes:".840/260",
+    crzN1:"87.5", crzTAS:"488", crzSAT:"-50",
+    climbFuel:"10.6",
+    intx:"FULL 33L", cond:"DRY", rtg:"OPTIMUM", ic:"NO", atm:"MAX",
+    flapOpt:"OPTIMUM", aiEng:"AUTO", icing:"NO", rtl:"20/30",
+    perfV1:"148", perfVR:"150", perfV2:"153", perfFlap:"5",
+    perfThrust:"56°C D-TO1", perfTrim:"4.50",
+    perfAccelHt:"815", perfDTO:"85.4", perfSelTemp:"56", perfVref30:"145",
+    altnIcao:"KSEA", altnRoute:"CYVR..YVR..MARNR MARNR8 KSEA",
+    altnList:["KSEA"],
+    altnData:{KSEA:{dist:160,route:"MARNR8",alt:"FL150",eta:33,fuel:7.0}},
+    ilsFreq:"", ilsCrs:"", ilsIdent:"",
+    arrRwyLen:{ft:11000,m:3353},
+    depSids:["OSPO2C","EGOB2C","BINIL2C","BOPTA2C","OSPO2E","EGOB2E","OSPOH2","EGOBH2","BINIL2H","BOPTA2H","OSPO2A","EGOB2A","NOPIK2A","BOPTA2A","OSPO2Y","EGOB2Y","NOPIK2Y","BOPTA2Y"],
+    depRwys:["15L","15R","16L","16R","33L","33R","34L","34R"],
+    arrStars:["SHARK5E","SHARK5W"],arrApps:["ILS Z 08L","ILS 08R","ILS 13","ILS Z 26L","ILS Z 26R"],
+    wx:{wind:"250/15",oat:"18",qnh:"1015"},
+    windData:{
+      LESBU:{390:{dir:260,spd:62,temp:-55},370:{dir:250,spd:64,temp:-51},350:{dir:250,spd:63,temp:-46},330:{dir:260,spd:66,temp:-42},310:{dir:270,spd:62,temp:-37}},
+      UGOVI:{390:{dir:250,spd:64,temp:-55},370:{dir:240,spd:66,temp:-50},350:{dir:250,spd:67,temp:-46},330:{dir:250,spd:63,temp:-41},310:{dir:260,spd:62,temp:-36}},
+      BUSKO:{390:{dir:240,spd:65,temp:-54},370:{dir:240,spd:65,temp:-50},350:{dir:240,spd:62,temp:-46},330:{dir:250,spd:60,temp:-41},310:{dir:260,spd:58,temp:-36}},
+      TENAS:{390:{dir:240,spd:62,temp:-54},370:{dir:240,spd:65,temp:-50},350:{dir:240,spd:62,temp:-45},330:{dir:250,spd:60,temp:-41},310:{dir:260,spd:58,temp:-36}},
+      SABET:{390:{dir:210,spd:79,temp:-54},370:{dir:220,spd:69,temp:-49},350:{dir:230,spd:60,temp:-44},330:{dir:240,spd:55,temp:-40}},
+      ANDOL:{390:{dir:210,spd:83,temp:-54},370:{dir:220,spd:71,temp:-49},350:{dir:230,spd:61,temp:-44},330:{dir:240,spd:54,temp:-39}},
+      KAMSA:{390:{dir:210,spd:83,temp:-54},370:{dir:220,spd:72,temp:-49},350:{dir:230,spd:62,temp:-44},330:{dir:240,spd:54,temp:-39}},
+      IGOBI:{390:{dir:220,spd:82,temp:-54},370:{dir:220,spd:72,temp:-49},350:{dir:220,spd:62,temp:-44},330:{dir:230,spd:55,temp:-39}},
+      TATAM:{390:{dir:230,spd:85,temp:-54},370:{dir:230,spd:73,temp:-49},350:{dir:240,spd:62,temp:-44},330:{dir:240,spd:53,temp:-39}},
+      GTC:  {390:{dir:240,spd:85,temp:-55},370:{dir:240,spd:73,temp:-49},350:{dir:240,spd:62,temp:-44},330:{dir:240,spd:54,temp:-39}},
+      ELDAK:{390:{dir:240,spd:86,temp:-55},370:{dir:240,spd:75,temp:-49},350:{dir:240,spd:63,temp:-44},330:{dir:240,spd:55,temp:-39}},
+      SDE:  {390:{dir:250,spd:88,temp:-55},370:{dir:250,spd:76,temp:-50},350:{dir:250,spd:65,temp:-44},330:{dir:250,spd:56,temp:-39}},
+      BEKEN:{390:{dir:250,spd:90,temp:-55},370:{dir:250,spd:78,temp:-50},350:{dir:250,spd:65,temp:-45},330:{dir:250,spd:56,temp:-39}},
+      SOVMO:{390:{dir:260,spd:91,temp:-55},370:{dir:260,spd:78,temp:-50},350:{dir:260,spd:65,temp:-45},330:{dir:260,spd:56,temp:-40}},
+      OATIS:{390:{dir:270,spd:90,temp:-55},370:{dir:270,spd:78,temp:-50},350:{dir:270,spd:66,temp:-45},330:{dir:270,spd:57,temp:-40}},
+      ADNAP:{390:{dir:270,spd:91,temp:-55},370:{dir:270,spd:78,temp:-50},350:{dir:270,spd:65,temp:-45},330:{dir:270,spd:57,temp:-40}},
+      EMRON:{390:{dir:290,spd:99,temp:-56},370:{dir:290,spd:87,temp:-51},350:{dir:290,spd:77,temp:-46},330:{dir:290,spd:68,temp:-40}},
+      N40E160:{390:{dir:310,spd:138,temp:-55},370:{dir:310,spd:118,temp:-52},350:{dir:310,spd:101,temp:-49},330:{dir:310,spd:86,temp:-46}},
+      N42E170:{390:{dir:300,spd:53,temp:-50},370:{dir:300,spd:61,temp:-50},350:{dir:300,spd:69,temp:-51},330:{dir:300,spd:75,temp:-50}},
+      N44E180:{390:{dir:220,spd:53,temp:-51},370:{dir:220,spd:62,temp:-52},350:{dir:220,spd:71,temp:-51},330:{dir:220,spd:77,temp:-49}},
+      N46W170:{390:{dir:230,spd:83,temp:-56},370:{dir:230,spd:83,temp:-53},350:{dir:230,spd:75,temp:-49},330:{dir:230,spd:65,temp:-46}},
+      N46W160:{390:{dir:280,spd:96,temp:-54},370:{dir:280,spd:103,temp:-50},350:{dir:280,spd:110,temp:-47},330:{dir:280,spd:108,temp:-43}},
+      N46W150:{390:{dir:270,spd:89,temp:-45},370:{dir:280,spd:96,temp:-43},350:{dir:280,spd:103,temp:-42},330:{dir:280,spd:109,temp:-42}},
+      N47W140:{390:{dir:260,spd:61,temp:-45},370:{dir:260,spd:67,temp:-44},350:{dir:260,spd:72,temp:-42},330:{dir:260,spd:66,temp:-43}},
+      ROUKE:{390:{dir:210,spd:42,temp:-47},370:{dir:200,spd:47,temp:-47},350:{dir:180,spd:53,temp:-47},330:{dir:170,spd:59,temp:-48}}
+    },
+    missedApproach:[],
+  },
 };
 // Flight number aliases (FLIGHT_DB)
 FLIGHT_DB.KAL781=FLIGHT_DB.KAL787;
 FLIGHT_DB.KAL782=FLIGHT_DB.KAL788;
+FLIGHT_DB.KAL071=FLIGHT_DB.KAL075;
 
 // ═══════ [DATA] AIRPORT_DB data (keyed by ICAO) ═══════
 const AIRPORT_DB = {
@@ -19627,6 +19782,16 @@ const AIRPORT_DB = {
   UHMA:{pos:"N64°44.1 E177°44.5"},
   ZYHB:{pos:"N45°37.5 E126°15.1"},
   RJCC:{pos:"N42°46.5 E141°41.5"},
+  CYVR:{
+    pos:"N49°11.7 W123°11.0",
+    gates:{D72:"N49°11.5 W123°10.5",D74:"N49°11.6 W123°10.6"},
+    depSids:[],depRwys:["08L","08R","26L","26R","13"],
+    arrStars:["SHARK5E","SHARK5W"],arrApps:["ILS Z 08L","ILS 08R","ILS 13","ILS Z 26L","ILS Z 26R"]},
+  KSEA:{
+    pos:"N47°27.0 W122°18.5",
+    gates:{S01:"N47°26.8 W122°18.3"},
+    depSids:[],depRwys:["16L","16R","34L","34R"],
+    arrStars:[],arrApps:[]},
 };
 
 // ═══════ [DATA] ATIS_DB ═══════
@@ -20228,6 +20393,108 @@ const NAV_DATA = {
     {wpt:"FF340",crs:"338°",dist:"8NM",spdAlt:"2000",pred:"180/ 2000"},
     {wpt:"FF341",crs:"338°",dist:"5NM",spdAlt:"",pred:"Vapp/ 1400"},
     {wpt:"RW34R",crs:"338°",dist:"4NM",spdAlt:"",pred:"Vref+5",isDest:true}]},
+  // ═══ CYVR STARs — SHARK5 (Jeppesen 10-2K, 08L/R/13) ═══
+  SHARK5E:{type:"STAR",entry:"GOVAD",trans:["GOVAD","PEKAA"],vectors:true,rwyVariants:{"08":"SHARK5E","13":"SHARK5E"},wpts:[
+    {wpt:"GOVAD",crs:"",dist:"",spdAlt:"",pred:"250/17000"},
+    {wpt:"FOCHE",crs:"072°",dist:"36NM",spdAlt:"230KT/17000",pred:"230/17000"},
+    {wpt:"BISPA",crs:"050°",dist:"17NM",spdAlt:"230KT/11000",pred:"230/11000"},
+    {wpt:"RAGIT",crs:"051°",dist:"6NM",spdAlt:"",pred:"230"},
+    {wpt:"DESMA",crs:"051°",dist:"8NM",spdAlt:"250KT/9000",pred:"250/ 9000"},
+    {wpt:"MIXUS",crs:"051°",dist:"4NM",spdAlt:"250KT/7000",pred:"250/ 7000"},
+    {wpt:"XOLMA",crs:"083°",dist:"10NM",spdAlt:"210KT/7000",pred:"210/ 7000"},
+    {wpt:"TIGAA",crs:"083°",dist:"6NM",spdAlt:"250KT/7000",pred:"250/ 7000"},
+    {wpt:"LEKBO",crs:"083°",dist:"7NM",spdAlt:"",pred:"210"},
+    {wpt:"VOLIM",crs:"083°",dist:"7NM",spdAlt:"210KT",pred:"210"},
+    {wpt:"EMKAM",crs:"084°",dist:"11NM",spdAlt:"7000",pred:"210/ 7000"},
+    {wpt:"BUBUL",crs:"086°",dist:"6NM",spdAlt:"3000",pred:"210/ 3000"}]},
+  // ═══ CYVR STARs — SHARK5 (Jeppesen 10-2L, 26L/R) ═══
+  SHARK5W:{type:"STAR",entry:"GOVAD",trans:["GOVAD","PEKAA"],vectors:true,rwyVariants:{"26":"SHARK5W"},wpts:[
+    {wpt:"GOVAD",crs:"",dist:"",spdAlt:"",pred:"250/17000"},
+    {wpt:"FOCHE",crs:"072°",dist:"36NM",spdAlt:"11000",pred:"250/11000"},
+    {wpt:"CASDY",crs:"073°",dist:"16NM",spdAlt:"",pred:"250"},
+    {wpt:"AINAF",crs:"073°",dist:"16NM",spdAlt:"",pred:"250"},
+    {wpt:"URNIX",crs:"060°",dist:"20NM",spdAlt:"250KT/12000",pred:"250/12000"},
+    {wpt:"IMOXU",crs:"083°",dist:"10NM",spdAlt:"220KT",pred:"220/ 8000"},
+    {wpt:"ATUKI",crs:"083°",dist:"10NM",spdAlt:"230KT/9000",pred:"230/ 9000"},
+    {wpt:"VIMKI",crs:"083°",dist:"8NM",spdAlt:"210KT/6000",pred:"210/ 6000"}]},
+  // ═══ CYVR Approaches — ILS Z RWY 08L (Jeppesen 11-1) ═══
+  // LOC: 110.55 ITL, CRS 083°, GS 3.00°, DA(H) 213'(200')
+  ILSZ08L:{type:"APP",trans:["EMKAM","SESPI"],ifWpt:"OMRAD",wpts:[
+    {wpt:"EMKAM",crs:"083°",dist:"",spdAlt:"3000",pred:"210/ 3000"},
+    {wpt:"OMRAD",crs:"083°",dist:"5.2NM",spdAlt:"2030",pred:"180/ 2030"},
+    {wpt:"RW08L",crs:"083°",dist:"7.9NM",spdAlt:"",pred:"Vref+5",isDest:true}],
+    transLegs:{
+      EMKAM:[{wpt:"EMKAM",crs:"",dist:"",spdAlt:"3000",pred:"210/ 3000"}],
+      SESPI:[{wpt:"SESPI",crs:"",dist:"",spdAlt:"3000",pred:"250/ 3000"},
+             {wpt:"EMKAM",crs:"270°",dist:"12NM",spdAlt:"3000",pred:"210/ 3000"}]
+    },
+    missedApproach:[
+      {wpt:"(520)",crs:"083°",dist:"",spdAlt:"520",pred:"V2+15/ 520"},
+      {wpt:"SESPI",crs:"",dist:"",spdAlt:"3000",pred:"250/ 3000"},
+      {wpt:"SESPI",crs:"",dist:"",spdAlt:"3000",pred:"250/ 3000",isHold:true,holdCrs:"083°",holdTurn:"L",holdTime:"1.0MIN"}]},
+  // ═══ CYVR Approaches — ILS RWY 08R (Jeppesen 11-2) ═══
+  // LOC: 109.5 IVR, CRS 083°, GS 3.05°, DA(H) 209'(200')
+  ILS08R:{type:"APP",trans:["BUBUL","TAVPI"],ifWpt:"OBVIT",wpts:[
+    {wpt:"TAVPI",crs:"083°",dist:"",spdAlt:"3000",pred:"210/ 3000"},
+    {wpt:"OBVIT",crs:"083°",dist:"5NM",spdAlt:"2030",pred:"180/ 2030"},
+    {wpt:"RW08R",crs:"083°",dist:"5NM",spdAlt:"",pred:"Vref+5",isDest:true}],
+    transLegs:{
+      BUBUL:[{wpt:"BUBUL",crs:"",dist:"",spdAlt:"3000",pred:"210/ 3000"},
+             {wpt:"TAVPI",crs:"083°",dist:"10NM",spdAlt:"3000",pred:"210/ 3000"}],
+      TAVPI:[{wpt:"TAVPI",crs:"",dist:"",spdAlt:"3000",pred:"210/ 3000"}]
+    },
+    missedApproach:[
+      {wpt:"(500)",crs:"083°",dist:"",spdAlt:"500",pred:"V2+15/ 500"},
+      {wpt:"(2000)",crs:"113°",dist:"",spdAlt:"2000",pred:"250/ 2000"}]},
+  // ═══ CYVR Approaches — ILS RWY 13 (Jeppesen 11-3) ═══
+  // LOC: 111.1 IMK, CRS 125°, GS 3.00°, DA(H) 258'(250')
+  ILS13:{type:"APP",trans:["NABOK"],ifWpt:"DATSI",wpts:[
+    {wpt:"NABOK",crs:"125°",dist:"",spdAlt:"5300",pred:"250/ 5300"},
+    {wpt:"IGVAS",crs:"125°",dist:"7NM",spdAlt:"",pred:"250/ 3500"},
+    {wpt:"DATSI",crs:"125°",dist:"7NM",spdAlt:"2340",pred:"180/ 2340"},
+    {wpt:"PETKO",crs:"125°",dist:"4NM",spdAlt:"",pred:"Vapp"},
+    {wpt:"RW13",crs:"125°",dist:"3NM",spdAlt:"",pred:"Vref+5",isDest:true}],
+    transLegs:{
+      NABOK:[{wpt:"NABOK",crs:"",dist:"",spdAlt:"5300",pred:"250/ 5300"}]
+    },
+    missedApproach:[
+      {wpt:"(3000)",crs:"125°",dist:"",spdAlt:"3000",pred:"V2+15/ 3000"},
+      {wpt:"KEPVI",crs:"",dist:"",spdAlt:"7600",pred:"250/ 7600"},
+      {wpt:"KEPVI",crs:"",dist:"",spdAlt:"7600",pred:"250/ 7600",isHold:true,holdCrs:"125°",holdTurn:"L",holdTime:"1.0MIN"}]},
+  // ═══ CYVR Approaches — ILS Z RWY 26L (Jeppesen 11-4) ═══
+  // LOC: 110.7 IFZ, CRS 263°, GS 3.00°, DA(H) 207'(200')
+  ILSZ26L:{type:"APP",trans:["JORJA","KIPUR"],ifWpt:"DUTOM",wpts:[
+    {wpt:"DUTOM",crs:"263°",dist:"",spdAlt:"4000",pred:"210/ 4000"},
+    {wpt:"KIPUR",crs:"263°",dist:"12.5NM",spdAlt:"",pred:"180"},
+    {wpt:"RW26L",crs:"263°",dist:"5NM",spdAlt:"",pred:"Vref+5",isDest:true}],
+    transLegs:{
+      JORJA:[{wpt:"JORJA",crs:"",dist:"",spdAlt:"3000",pred:"210/ 3000"},
+             {wpt:"DUTOM",crs:"083°",dist:"15NM",spdAlt:"4000",pred:"210/ 4000"}],
+      KIPUR:[{wpt:"KIPUR",crs:"",dist:"",spdAlt:"4000",pred:"210/ 4000"},
+             {wpt:"DUTOM",crs:"263°",dist:"12.5NM",spdAlt:"4000",pred:"210/ 4000"}]
+    },
+    missedApproach:[
+      {wpt:"(500)",crs:"263°",dist:"",spdAlt:"500",pred:"V2+15/ 500"},
+      {wpt:"(2000)",crs:"233°",dist:"",spdAlt:"2000",pred:"250/ 2000"},
+      {wpt:"JORJA",crs:"",dist:"",spdAlt:"3000",pred:"250/ 3000"},
+      {wpt:"JORJA",crs:"",dist:"",spdAlt:"4800",pred:"250/ 4800",isHold:true,holdCrs:"103°",holdTurn:"R",holdTime:"1.0MIN"}]},
+  // ═══ CYVR Approaches — ILS Z RWY 26R (Jeppesen 11-5) ═══
+  // LOC: 111.95 IRD, CRS 263°, GS 3.00°, DA(H) 209'(200')
+  ILSZ26R:{type:"APP",trans:["DUTNO","GOREG"],ifWpt:"TOTIM",wpts:[
+    {wpt:"TOTIM",crs:"263°",dist:"",spdAlt:"4000",pred:"210/ 4000"},
+    {wpt:"UDNAR",crs:"263°",dist:"12.5NM",spdAlt:"",pred:"180"},
+    {wpt:"RW26R",crs:"263°",dist:"5NM",spdAlt:"",pred:"Vref+5",isDest:true}],
+    transLegs:{
+      DUTNO:[{wpt:"DUTNO",crs:"",dist:"",spdAlt:"5300",pred:"230/ 5300"},
+             {wpt:"TOTIM",crs:"083°",dist:"15NM",spdAlt:"4000",pred:"210/ 4000"}],
+      GOREG:[{wpt:"GOREG",crs:"",dist:"",spdAlt:"4000",pred:"210/ 4000"},
+             {wpt:"TOTIM",crs:"263°",dist:"12.5NM",spdAlt:"4000",pred:"210/ 4000"}]
+    },
+    missedApproach:[
+      {wpt:"(500)",crs:"263°",dist:"",spdAlt:"500",pred:"V2+15/ 500"},
+      {wpt:"(3000)",crs:"294°",dist:"",spdAlt:"3000",pred:"250/ 3000"},
+      {wpt:"DUTNO",crs:"",dist:"",spdAlt:"5300",pred:"250/ 5300"},
+      {wpt:"DUTNO",crs:"",dist:"",spdAlt:"5300",pred:"250/ 5300",isHold:true,holdCrs:"081°",holdTurn:"R",holdTime:"1.0MIN"}]},
   // ═══ ZBAA SIDs (Jeppesen 10-3N1, 10-3N2, 26NOV25) ═══
   // MUGLO 7X — RWY 01 (10-3N1)
   MUGL7X:{type:"SID",rwy:"01",exit:"MUGLO",wpts:[
@@ -20781,10 +21048,45 @@ const ENROUTE_LEGS = {
     {wpt:"BODOL",crs:"250°",dist:"",spdAlt:"",pred:".780/FL340",via:"Y644"},
     {wpt:"REBIT",crs:"250°",dist:"",spdAlt:"",pred:".780/FL340",via:"Y644"},
   ],
+  // ═══ KAL075 ICN→YVR enroute legs ═══
+  KAL075:[
+    {wpt:"EGOBA",crs:"097°",dist:"65NM",spdAlt:"",pred:".780/FL250",via:"DIRECT"},
+    {wpt:"KARBU",crs:"087°",dist:"14NM",spdAlt:"",pred:".780/FL290",via:"Y697"},
+    {wpt:"TORUS",crs:"088°",dist:"23NM",spdAlt:"",pred:".780/FL310",via:"Y697"},
+    {wpt:"BIKSI",crs:"088°",dist:"22NM",spdAlt:"",pred:".780/FL330",via:"Y697"},
+    {wpt:"KAE",  crs:"089°",dist:"8NM", spdAlt:"",pred:".780/FL350",via:"Y697"},
+    {wpt:"LESBU",crs:"100°",dist:"44NM",spdAlt:"",pred:".840/FL350",via:"Y437"},
+    {wpt:"UGOVI",crs:"101°",dist:"8NM", spdAlt:"",pred:".840/FL350",via:"Y437"},
+    {wpt:"BUSKO",crs:"101°",dist:"20NM",spdAlt:"",pred:".840/FL350",via:"Y437"},
+    {wpt:"TENAS",crs:"101°",dist:"62NM",spdAlt:"",pred:".840/FL350",via:"Y437"},
+    {wpt:"SABET",crs:"099°",dist:"52NM",spdAlt:"",pred:".840/FL370",via:"L512"},
+    {wpt:"ANDOL",crs:"094°",dist:"16NM",spdAlt:"",pred:".840/FL370",via:"L512"},
+    {wpt:"KAMSA",crs:"094°",dist:"35NM",spdAlt:"",pred:".840/FL370",via:"L512"},
+    {wpt:"IGOBI",crs:"094°",dist:"169NM",spdAlt:"",pred:".840/FL370",via:"L512"},
+    {wpt:"TATAM",crs:"096°",dist:"39NM",spdAlt:"",pred:".840/FL370",via:"L512"},
+    {wpt:"GTC",  crs:"097°",dist:"48NM",spdAlt:"",pred:".840/FL370",via:"L512"},
+    {wpt:"ELDAK",crs:"090°",dist:"31NM",spdAlt:"",pred:".840/FL370",via:"Y512"},
+    {wpt:"SDE",  crs:"091°",dist:"55NM",spdAlt:"",pred:".840/FL370",via:"Y512"},
+    {wpt:"BEKEN",crs:"106°",dist:"55NM",spdAlt:"",pred:".840/FL370",via:"Y512"},
+    {wpt:"SOVMO",crs:"107°",dist:"56NM",spdAlt:"",pred:".840/FL370",via:"Y512"},
+    {wpt:"OATIS",crs:"107°",dist:"15NM",spdAlt:"",pred:".840/FL370",via:"Y512"},
+    {wpt:"ADNAP",crs:"117°",dist:"108NM",spdAlt:"",pred:".840/FL370",via:"Y512"},
+    {wpt:"EMRON",crs:"081°",dist:"214NM",spdAlt:"",pred:".840/FL370",via:"OTR7"},
+    {wpt:"N40E160",crs:"080°",dist:"517NM",spdAlt:"",pred:".840/FL370",via:"DIRECT"},
+    {wpt:"N42E170",crs:"076°",dist:"252NM",spdAlt:"",pred:".840/FL370",via:"DIRECT"},
+    {wpt:"N44E180",crs:"072°",dist:"456NM",spdAlt:"",pred:".840/FL370",via:"DIRECT"},
+    {wpt:"N46W170",crs:"068°",dist:"442NM",spdAlt:"",pred:".840/FL370",via:"DIRECT"},
+    {wpt:"N46W160",crs:"080°",dist:"418NM",spdAlt:"",pred:".840/FL370",via:"DIRECT"},
+    {wpt:"N46W150",crs:"076°",dist:"418NM",spdAlt:"",pred:".840/FL370",via:"DIRECT"},
+    {wpt:"N47W140",crs:"065°",dist:"419NM",spdAlt:"",pred:".840/FL370",via:"DIRECT"},
+    {wpt:"ROUKE",crs:"062°",dist:"349NM",spdAlt:"",pred:".840/FL390",via:"DIRECT"},
+    {wpt:"GOVAD",crs:"057°",dist:"241NM",spdAlt:"",pred:".840/FL390",via:"DIRECT"},
+  ],
 };
 // Flight number aliases (ENROUTE_LEGS)
 ENROUTE_LEGS.KAL781=ENROUTE_LEGS.KAL787;
 ENROUTE_LEGS.KAL782=ENROUTE_LEGS.KAL788;
+ENROUTE_LEGS.KAL071=ENROUTE_LEGS.KAL075;
 
 // ═══════ [FUNC] buildLegs dynamically from SID + Enroute + STAR + APP ═══════
 function buildLegs(fms){
@@ -21000,6 +21302,12 @@ function buildLegs(fms){
   var missedSrc=(app&&app.missedApproach)?app.missedApproach:(db&&db.missedApproach?db.missedApproach:null);
   if(missedSrc&&app&&!_blHasManualAirport){
     legs=legs.concat(missedSrc.map(function(w){return Object.assign({},w,{via:"MISSED",isMissed:true});}));
+  }
+
+  // ── DISC after last waypoint — allows manual waypoint insertion (FCOM 11.42.2) ──
+  if(legs.length>0&&!legs[legs.length-1].isDisc){
+    var _lastLeg=legs[legs.length-1];
+    legs.push({wpt:"-----",isDisc:true,discFrom:_lastLeg.wpt||"",discTo:""});
   }
 
   return legs;
@@ -22498,7 +22806,30 @@ function cduPageData(fms) {
         rows.push({});
       }
 
-      rows.push({dl:(selStar||selApp)&&!(starAct||appAct)?"<ERASE":"<INDEX",dr:"ROUTE>",dlc:C.cyan,drc:C.cyan});
+      // ═══ G/S display on R2 right (FCOM 11.43.15 #7) ═══
+      if(selApp){
+        var _isLoc=/^ILS|^IGS|^LOC|^SDF|^LDA|^B.?CRS/i.test(selApp);
+        if(_isLoc&&rows.length>=2){
+          rows[1].tr=(rows[1].tr||"")+(rows[1].tr?"     ":"")+"G/S";
+          rows[1].dr=React.createElement(React.Fragment,null,
+            React.createElement('span',{style:{color:fms.appGsOn?C.green:C.white}},"ON"),
+            "  ",
+            React.createElement('span',{style:{color:fms.appGsOn?C.white:C.green}},"OFF"));
+          rows[1].drc=C.white;
+        }
+      }
+      // ═══ R6: INTC prompt (FCOM 11.43.16 #9) — waypoint before FAF ═══
+      var _intcFix="";
+      if(selApp){
+        var _aN=NAV_DATA[(selApp||"").replace(/\s/g,"")];
+        if(_aN&&_aN.wpts){
+          if(_aN.wpts.length>=3){_intcFix=_aN.wpts[_aN.wpts.length-3].wpt||"";}
+          else if(_aN.wpts.length>=2){_intcFix=_aN.wpts[0].wpt||"";}
+        }
+      }
+      var _r6Left=(selStar||selApp)&&!(starAct||appAct)?"<ERASE":"<INDEX";
+      var _r6Right=_intcFix?(_intcFix+" INTC>"):"ROUTE>";
+      rows.push({dl:_r6Left,dr:_r6Right,dlc:C.cyan,drc:C.cyan});
       return {title:(fms.dest||"----")+" ARRIVALS",titleSub:"1/1",rows,sep:5};
     })(),
     FIX:(()=>{
@@ -23937,8 +24268,34 @@ function CDUPanel({fms,setFms,mfdMode,setMfdMode}) {
             updateRouteLegs(s);s.computedLegs=buildLegs(s);}
           else go("DEP_ARR");
         }
-        // R6: ROUTE>
-        if(side==="R"&&num===6)go("RTE_1");
+        // R2: G/S toggle (FCOM 11.43.15 #7)
+        if(side==="R"&&num===2&&s.arrApp&&/^ILS|^IGS|^LOC|^SDF|^LDA|^B.?CRS/i.test(s.arrApp)){
+          s.appGsOn=!s.appGsOn;
+        }
+        // R6: ROUTE> or XXXXX INTC> (FCOM 11.43.16 #9)
+        if(side==="R"&&num===6){
+          if(s.arrApp){
+            var _aNv=NAV_DATA[(s.arrApp||"").replace(/\s/g,"")];
+            var _intcWpt="";
+            if(_aNv&&_aNv.wpts){
+              if(_aNv.wpts.length>=3)_intcWpt=_aNv.wpts[_aNv.wpts.length-3].wpt||"";
+              else if(_aNv.wpts.length>=2)_intcWpt=_aNv.wpts[0].wpt||"";
+            }
+            if(_intcWpt){
+              // Navigate to LEGS with INTC CRS TO for the approach fix
+              // Default INTC CRS = Final Approach Course (last wpt's crs)
+              var _faCrs=null;
+              if(_aNv&&_aNv.wpts){
+                var _lastLeg=_aNv.wpts[_aNv.wpts.length-1]||{};
+                var _cm=(_lastLeg.crs||"").match(/(\d+)/);
+                if(_cm)_faCrs=parseInt(_cm[1]);
+              }
+              s.directToMod=true;s.intcCrsToVal=_faCrs;s.intcCrsFromVal=null;
+              s.intcCrsWpt=_intcWpt;s.abeamPtsSelected=false;s.rteCopyDone=false;
+              s.legsPage=1;go("LEGS");
+            } else {go("RTE_1");}
+          } else {go("RTE_1");}
+        }
 
         if(!s.arrStar&&!s.arrApp){
           // ═══ List mode: L1-L5=STARs, R1-R5=APPs (paginated, perPage=5) ═══
@@ -23963,6 +24320,7 @@ function CDUPanel({fms,setFms,mfdMode,setMfdMode}) {
             if(apps[appIdx]){
               var _appKey=apps[appIdx].replace(/\s/g,"");
               s.arrApp=_appKey;s.arrAppAct=false;
+              s.appGsOn=/^ILS|^IGS/i.test(_appKey);
               // Extract runway from APP name → set arrRwy
               var _rwyMatch=_appKey.match(/(\d{2}[LRC]?)$/);
               if(_rwyMatch)s.arrRwy=_rwyMatch[1];
@@ -23985,6 +24343,7 @@ function CDUPanel({fms,setFms,mfdMode,setMfdMode}) {
           }
           if(side==="R"&&num>=1&&num<=4&&apps[num-1]){
             var _ak2=apps[num-1].replace(/\s/g,"");s.arrApp=_ak2;s.arrAppAct=false;
+            s.appGsOn=/^ILS|^IGS/i.test(_ak2);
             var _rm2=_ak2.match(/(\d{2}[LRC]?)$/);if(_rm2)s.arrRwy=_rm2[1];
             if(s.phase==="ACTIVE")s.execLight=true;s._skipCopy=true;
             updateRouteLegs(s);s.computedLegs=buildLegs(s);
@@ -24023,6 +24382,7 @@ function CDUPanel({fms,setFms,mfdMode,setMfdMode}) {
             }
             if(side==="R"&&num>=1&&num<=5&&apps[num-1]){
               var _ak5=apps[num-1].replace(/\s/g,"");s.arrApp=_ak5;s.arrAppAct=false;s.arrTrans="";
+              s.appGsOn=/^ILS|^IGS/i.test(_ak5);
               var _rm5=_ak5.match(/(\d{2}[LRC]?)$/);if(_rm5)s.arrRwy=_rm5[1];
               if(s.phase==="ACTIVE")s.execLight=true;s._skipCopy=true;
               updateRouteLegs(s);s.computedLegs=buildLegs(s);
@@ -28533,24 +28893,24 @@ function B787Cockpit(){
         React.createElement('div', {style:{color:"#00cccc",fontSize:33,fontWeight:"bold",letterSpacing:4,marginBottom:4}}, "B787 DREAMLINER"),
         React.createElement('div', {style:{color:"#aaa",fontSize:14,letterSpacing:2}}, "COCKPIT PROCEDURE SIMULATOR"),
         React.createElement('div', {style:{color:"#777",fontSize:14,marginTop:4}}, "FOR TRAINING PURPOSE ONLY"),
-        React.createElement('div', {style:{color:"#00bb00",fontSize:11,marginTop:12,letterSpacing:1}}, "v2.15.6 \u00a0|\u00a0 by SH Lee \u00a0 s.lee@koreanair.com"),
+        React.createElement('div', {style:{color:"#00bb00",fontSize:11,marginTop:12,letterSpacing:1}}, "v2.16.0 \u00a0|\u00a0 by SH Lee \u00a0 s.lee@koreanair.com"),
         React.createElement('div', {style:{color:"#888",fontSize:11,marginTop:6}}, "\uc624\ub958\uac00 \uc788\uc744 \uc2dc \uc704 \uba54\uc77c\ub85c \uc54c\ub824\uc8fc\uc2dc\uae30 \ubc14\ub78d\ub2c8\ub2e4.")
       ),
       React.createElement('div', {style:{display:"flex",gap:20,borderTop:"1px solid #333",borderBottom:"1px solid #333",padding:"14px 0",marginBottom:16}},
         React.createElement('div', {style:{flex:1,minWidth:0}},
           React.createElement('div', {style:{marginBottom:14}},
             React.createElement(ChkRow, {checked:ckIPad,onToggle:function(){setCkIPad(function(p){return!p;});}},
-              React.createElement('div', {style:{color:"#00cccc",fontSize:17,fontWeight:"bold",marginBottom:8,letterSpacing:1}}, "PATCH NOTES v2.15.6"),
+              React.createElement('div', {style:{color:"#00cccc",fontSize:17,fontWeight:"bold",marginBottom:8,letterSpacing:1}}, "PATCH NOTES v2.16.0"),
               React.createElement('div', {style:{color:"#aaa",fontSize:14,fontWeight:"bold",lineHeight:1.8}},
-                React.createElement('div', {style:{color:"#00cccc",fontSize:13,marginBottom:2}}, "v2.15.6"),
-                React.createElement('div', null, "\u2022 RKSI STAR: AIP chart \uc18d\ub3c4/\uace0\ub3c4 \uc81c\ud55c\uac12 \ucd94\uac00 (E/C/H/Y series)"),
-                React.createElement('div', null, "\u2022 RKSI APP: OLTEM/ATKON 180kt, step-down fix \uace0\ub3c4 \ucd94\uac00"),
-                React.createElement('div', null, "\u2022 MAKSA 2M STAR \uc2e0\uaddc \ucd94\uac00"),
-                React.createElement('div', null, "\u2022 ND: chart restriction\ub9cc \ud45c\uc2dc (predicted \uc81c\uac70)"),
-                React.createElement('div', null, "\u2022 LEGS: restriction Large font / predicted Small font \uad6c\ubd84"),
-                React.createElement('div', {style:{color:"#00cccc",fontSize:13,marginTop:8,marginBottom:2}}, "v2.15.5"),
-                React.createElement('div', null, "\u2022 \ucd08\uae30\ud654 \ubc84\ud2bc: \uce90\uc2dc \uc0ad\uc81c + \uac15\uc81c \uc0c8\ub85c\uace0\uce68"),
-                React.createElement('div', null, "\u2022 Firebase \ub85c\ub529 \uc624\ub958 \uc218\uc815 / \uc790\ub3d9 \ubc84\uc804 \uac31\uc2e0 \uac1c\uc120"),
+                React.createElement('div', {style:{color:"#00cccc",fontSize:13,marginBottom:2}}, "v2.16.0"),
+                React.createElement('div', null, "\u2022 KAL071/075 (RKSI\u2192CYVR) North Pacific \ube44\ud589 \ub370\uc774\ud130 \ucd94\uac00"),
+                React.createElement('div', null, "\u2022 CYVR: SHARK5 STAR (08L/R/13, 26L/R) + 5\uac1c APP \ucd94\uac00"),
+                React.createElement('div', null, "\u2022 ARR page: G/S ON\u2194OFF \ud1a0\uae00 (R2), INTC \ud504\ub86c\ud504\ud2b8 (R6)"),
+                React.createElement('div', null, "\u2022 STAR (VECTOR) \uc885\ub8cc, APP Missed Approach \uad6c\uac04 \ucd94\uac00"),
+                React.createElement('div', null, "\u2022 LEGS \ub9c8\uc9c0\ub9c9 ----- \ucd94\uac00 (waypoint \uc218\ub3d9 \uc785\ub825 \uac00\ub2a5)"),
+                React.createElement('div', {style:{color:"#00cccc",fontSize:13,marginTop:8,marginBottom:2}}, "v2.15.6"),
+                React.createElement('div', null, "\u2022 RKSI STAR/APP: AIP chart \uc18d\ub3c4/\uace0\ub3c4 \uc81c\ud55c\uac12 \ucd94\uac00"),
+                React.createElement('div', null, "\u2022 ND: restriction\ub9cc \ud45c\uc2dc / LEGS: Large/Small font \uad6c\ubd84"),
               )
             )
           ),
@@ -28610,6 +28970,7 @@ function B787Cockpit(){
             React.createElement('div', null, React.createElement('span', {style:{color:"#999"}}, "KAL853/854 (RKSI\u2194ZBAA)")),
             React.createElement('div', null, React.createElement('span', {style:{color:"#999"}}, "KAL073 RKSI to HAMND\u2025ELLAM\u2025TADIS\u2025OTNIK BOXUM7")),
             React.createElement('div', null, React.createElement('span', {style:{color:"#999"}}, "KAL074 IKLEN TONNY\u2025YYB\u2025GRAMP\u2025VETRO\u2025PEMLU\u2025PELEE\u2025DUSMA\u2025VIRSO YZS SIMLI to REBIT")),
+            React.createElement('div', null, React.createElement('span', {style:{color:"#999"}}, "KAL071/075 (RKSI\u2192CYVR) North Pacific")),
             React.createElement('div', null, React.createElement('span', {style:{color:"#00e800"}}, "CDU, COMM, CHKL, INFO, SYS, EFB, FWD, ND, SIM"), " ", React.createElement('span', {style:{color:"#999"}}, "for Preflight + Flight"))
           )
         )
@@ -28865,14 +29226,14 @@ if('serviceWorker' in navigator){
 }
 // Version check: force reload if stale
 (function(){
-  var CV="2.15.6";
+  var CV="2.16.0";
   var lv=localStorage.getItem("cdu_ver");
   if(lv&&lv!==CV){localStorage.setItem("cdu_ver",CV);location.reload(true);}
   else{localStorage.setItem("cdu_ver",CV);}
 })();
 // Firebase live version check: force reload when server version changes
 (function(){
-  var CV="2.15.6";
+  var CV="2.16.0";
   function startVersionWatch(){
     if(typeof firebase==="undefined")return;
     try{
